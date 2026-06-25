@@ -14,9 +14,9 @@ export const productsAPI = {
 
 export const cartAPI = {
   get: () => apiClient.get('/cart'),
-  add: (productId, quantity = 1) => apiClient.post('/cart/items', { productId, quantity }),
-  update: (itemId, quantity) => apiClient.put(`/cart/items/${itemId}`, { quantity }),
-  remove: (itemId) => apiClient.delete(`/cart/items/${itemId}`),
+  add: (product_id, quantity = 1) => apiClient.post('/cart/items', { product_id, quantity }),
+  update: (productId, quantity) => apiClient.put(`/cart/items/${productId}`, { quantity }),
+  remove: (productId) => apiClient.delete(`/cart/items/${productId}`),
   clear: () => apiClient.delete('/cart'),
 };
 

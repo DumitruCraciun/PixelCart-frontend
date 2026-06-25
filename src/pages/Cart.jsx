@@ -41,27 +41,27 @@ const Cart = () => {
       <h2 style={styles.title}>Your Cart</h2>
       <div style={styles.cartItems}>
         {cart.items.map((item) => (
-          <div key={item.id} style={styles.cartItem}>
+          <div key={item.product_id} style={styles.cartItem}>
             <div style={styles.itemInfo}>
-              <h4>{item.product_name}</h4>
-              <p style={styles.itemPrice}>£{parseFloat(item.price).toFixed(2)}</p>
+              <h4>{item.name}</h4>
+              <p style={styles.itemPrice}>${parseFloat(item.price).toFixed(2)}</p>
             </div>
             <div style={styles.itemControls}>
               <button
-                onClick={() => updateQuantity(item.id, item.quantity - 1)}
+                onClick={() => updateQuantity(item.product_id, item.quantity - 1)}
                 style={styles.quantityBtn}
               >
                 -
               </button>
               <span style={styles.quantity}>{item.quantity}</span>
               <button
-                onClick={() => updateQuantity(item.id, item.quantity + 1)}
+                onClick={() => updateQuantity(item.product_id, item.quantity + 1)}
                 style={styles.quantityBtn}
               >
                 +
               </button>
               <button
-                onClick={() => removeFromCart(item.id)}
+                onClick={() => removeFromCart(item.product_id)}
                 style={styles.removeBtn}
               >
                 Remove

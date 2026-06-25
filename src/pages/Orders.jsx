@@ -14,19 +14,29 @@ const Orders = () => {
     }
   }, [user]);
 
-  const fetchOrders = async () => {
-    try {
-      setLoading(true);
-      const response = await ordersAPI.getMyOrders();
+const fetchOrders = async () => {
+  try {
+    setLoading(true);
+    const response = await ordersAPI.getMyOrders();
+    
+    // 🔥 AICI E PROBLEMA - backend returnează { success: true, orders: [...] }
+    // Trebuie să extragem orders din response.data
+    if (response.data && response.data.orders) {
+      setOrders(response.data.orders);
+    } else if (Array.isArray(response.data)) {
       setOrders(response.data);
-      setError(null);
-    } catch (err) {
-      setError('Failed to load orders. Please try again.');
-      console.error('Error fetching orders:', err);
-    } finally {
-      setLoading(false);
+    } else {
+      setOrders([]);
+      console.error('Unexpected orders response:', response.data);
     }
-  };
+    setError(null);
+  } catch (err) {
+    setError('Failed to load orders. Please try again.');
+    console.error('Error fetching orders:', err);
+  } finally {
+    setLoading(false);
+  }
+};
 
   if (!user) {
     return (
@@ -77,7 +87,7 @@ const Orders = () => {
               {order.items.map((item) => (
                 <div key={item.id} style={styles.orderItem}>
                   <span>{item.product_name} x{item.quantity}</span>
-                  <span>£{parseFloat(item.price * item.quantity).toFixed(2)}</span>
+                  <span>£{parseFloat(item.unit_price || item.price || 0).toFixed(2)}</span>
                 </div>
               ))}
             </div>

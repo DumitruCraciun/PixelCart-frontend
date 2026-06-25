@@ -11,7 +11,6 @@ export const CartProvider = ({ children }) => {
   const [loading, setLoading] = useState(false);
   const { user } = useAuth();
 
-  // Încărcăm coșul când utilizatorul se autentifică
   useEffect(() => {
     if (user) {
       fetchCart();
@@ -35,30 +34,31 @@ export const CartProvider = ({ children }) => {
 
   const addToCart = async (productId, quantity = 1) => {
     if (!user) {
-      // Redirecționăm către login
       window.location.href = '/login';
       return;
     }
     try {
       await cartAPI.add(productId, quantity);
-      await fetchCart(); // Reîncărcăm coșul
+      await fetchCart();
     } catch (error) {
       console.error('Failed to add to cart:', error);
     }
   };
 
-  const updateQuantity = async (itemId, quantity) => {
+  const updateQuantity = async (productId, quantity) => {
     try {
-      await cartAPI.update(itemId, quantity);
+      // Folosește product_id pentru backend
+      await cartAPI.update(productId, quantity);
       await fetchCart();
     } catch (error) {
       console.error('Failed to update cart:', error);
     }
   };
 
-  const removeFromCart = async (itemId) => {
+  const removeFromCart = async (productId) => {
     try {
-      await cartAPI.remove(itemId);
+      // Folosește product_id pentru backend
+      await cartAPI.remove(productId);
       await fetchCart();
     } catch (error) {
       console.error('Failed to remove from cart:', error);

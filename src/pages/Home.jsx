@@ -2,7 +2,7 @@ import React, { useState, useEffect } from 'react';
 import { Link, useNavigate } from 'react-router-dom';
 
 const Home = () => {
-  const [seconds, setSeconds] = useState(15);
+  const [seconds, setSeconds] = useState(13);
   const [showRedirect, setShowRedirect] = useState(false);
   const navigate = useNavigate();
 
@@ -57,7 +57,7 @@ const Home = () => {
       </div>
 
       <div style={styles.demoInfo}>
-        <p>🔔 This is a demonstration for portfolio purposes. Use code <strong>DEMO20</strong> for 20% off!</p>
+        <p>🔔 This is a demonstration for portfolio purposes only, created by Dumitru Craciun</p>
       </div>
 
       {showRedirect && (

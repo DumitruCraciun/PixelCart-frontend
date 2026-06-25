@@ -101,7 +101,8 @@ const Products = () => {
       ) : (
         <div style={styles.grid}>
           {filteredProducts.map((product) => (
-            <div key={product.id} style={styles.card}>
+            //<div key={product.id} style={styles.card}>
+            <div key={product.id} className="product-card" style={styles.card}>
               <img 
                 src={product.image_url || 'https://via.placeholder.com/300x200'} 
                 alt={product.name}

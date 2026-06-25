@@ -1,7 +1,7 @@
 // src/components/Navbar.jsx
 
 import React from 'react';
-import { Link, useNavigate } from 'react-router-dom';
+import { Link, useNavigate, useLocation } from 'react-router-dom';
 import { useAuth } from '../contexts/AuthContext';
 import { useCart } from '../contexts/CartContext';
 
@@ -9,6 +9,7 @@ const Navbar = () => {
   const { user, logout } = useAuth();
   const { cart } = useCart();
   const navigate = useNavigate();
+  const location = useLocation(); // Capturăm locația curentă pentru a verifica link-urile active
 
   const handleLogout = () => {
     logout();
@@ -17,27 +18,38 @@ const Navbar = () => {
 
   const itemCount = cart.items?.reduce((sum, item) => sum + item.quantity, 0) || 0;
 
+  // Funcție să verifici dacă link-ul e activ
+  const isActive = (path) => location.pathname === path;
+
   return (
     <nav style={styles.nav}>
       <div style={styles.container}>
-        <Link to="/" style={styles.logo}>🛒 PixelCart</Link>
+        <Link to="/" style={styles.logo}>🛒 PixelCart v2.0</Link>
         <div style={styles.links}>
-          <Link to="/products" style={styles.link}>Products</Link>
+          <Link to="/products" className={`nav-link ${isActive('/products') ? 'active' : ''}`}>
+            Products
+          </Link>
           {user ? (
             <>
-              <span style={styles.userName}>👋 {user.full_name}</span>
-              <Link to="/orders" style={styles.link}>Orders</Link>
-              <Link to="/cart" style={styles.link}>
+              <Link to="/orders" className={`nav-link ${isActive('/orders') ? 'active' : ''}`}>
+                Orders
+              </Link>
+              <Link to="/cart" className={`nav-link ${isActive('/cart') ? 'active' : ''}`}>
                 🛒 Cart ({itemCount})
               </Link>
               <button onClick={handleLogout} style={styles.logoutBtn}>
                 Logout
               </button>
+              <span style={styles.userName}>👋 {user.full_name}</span>
             </>
           ) : (
             <>
-              <Link to="/login" style={styles.link}>Login</Link>
-              <Link to="/register" style={styles.link}>Register</Link>
+              <Link to="/login" className={`nav-link ${isActive('/login') ? 'active' : ''}`}>
+                Login
+              </Link>
+              <Link to="/register" className={`nav-link ${isActive('/register') ? 'active' : ''}`}>
+                Register
+              </Link>
             </>
           )}
         </div>
@@ -60,6 +72,7 @@ const styles = {
     justifyContent: 'space-between',
     alignItems: 'center',
     padding: '0 20px',
+    flexWrap: 'wrap',
   },
   logo: {
     color: 'white',
@@ -69,19 +82,14 @@ const styles = {
   },
   links: {
     display: 'flex',
-    gap: '20px',
+    gap: '20px',  // ← Spațiu între elemente
     alignItems: 'center',
-  },
-  link: {
-    color: 'white',
-    textDecoration: 'none',
-    padding: '5px 10px',
-    borderRadius: '4px',
-    transition: 'background-color 0.3s',
+    flexWrap: 'wrap',
   },
   userName: {
     color: '#ecf0f1',
-    marginRight: '10px',
+    marginLeft: '10px',
+    fontSize: '14px',
   },
   logoutBtn: {
     backgroundColor: '#e74c3c',
@@ -91,6 +99,7 @@ const styles = {
     borderRadius: '4px',
     cursor: 'pointer',
     fontSize: '14px',
+    transition: 'background-color 0.3s ease',
   },
 };
 
