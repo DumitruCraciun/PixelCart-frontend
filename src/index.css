@@ -150,3 +150,420 @@ code {
   width: 100%;
   background-color: #2ecc71; /* Sau alb (#ffffff) */
 }
+
+.navbar {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  z-index: 1000;
+  background-color: #2c3e50;
+  padding: 0.5rem 0;
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+}
+
+/* ============================================
+   RESPONSIVE DESIGN - Media Queries
+   ============================================ */
+
+/* Tablete (768px - 1024px) */
+@media (max-width: 1024px) {
+  .container {
+    padding: 0 30px;
+  }
+
+  .product-grid {
+    grid-template-columns: repeat(2, 1fr);
+    gap: 20px;
+  }
+
+  .navbar-links {
+    gap: 15px;
+  }
+
+  .home-features {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+/* Mobile (până la 768px) */
+@media (max-width: 768px) {
+  /* === NAVBAR === */
+  .navbar-container {
+    flex-direction: column;
+    gap: 10px;
+    padding: 15px;
+  }
+
+  .navbar-links {
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 10px;
+  }
+
+  .navbar-logo {
+    font-size: 1.3rem;
+  }
+
+  .navbar-links a,
+  .navbar-links button {
+    font-size: 0.9rem;
+    padding: 6px 12px;
+  }
+
+  /* === HOME === */
+  .home-title {
+    font-size: 2rem;
+  }
+
+  .home-subtitle {
+    font-size: 1rem;
+  }
+
+  .home-features {
+    grid-template-columns: 1fr;
+    gap: 15px;
+  }
+
+  .home-feature-card {
+    padding: 20px;
+  }
+
+  .home-cta-button {
+    padding: 12px 30px;
+    font-size: 1rem;
+  }
+
+  /* === PRODUCTS === */
+  .product-grid {
+    grid-template-columns: 1fr;
+    gap: 15px;
+  }
+
+  .product-card {
+    max-width: 100%;
+  }
+
+  .product-image {
+    height: 180px;
+  }
+
+  .product-name {
+    font-size: 1rem;
+  }
+
+  .product-price {
+    font-size: 1.1rem;
+  }
+
+  .product-add-button {
+    padding: 8px;
+    font-size: 0.9rem;
+  }
+
+  /* Filter buttons */
+  .filter-container {
+    gap: 8px;
+  }
+
+  .filter-button {
+    padding: 6px 14px;
+    font-size: 0.85rem;
+  }
+
+  /* === CART === */
+  .cart-item {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 10px;
+    padding: 15px;
+  }
+
+  .cart-item-controls {
+    width: 100%;
+    justify-content: flex-start;
+  }
+
+  .cart-summary {
+    flex-direction: column;
+    gap: 15px;
+    padding: 15px;
+  }
+
+  .cart-actions {
+    flex-direction: column;
+    gap: 10px;
+  }
+
+  .cart-actions button,
+  .cart-actions a {
+    width: 100%;
+    text-align: center;
+  }
+
+  /* === CHECKOUT === */
+  .checkout-container {
+    padding: 15px;
+  }
+
+  .checkout-summary {
+    padding: 15px;
+  }
+
+  .checkout-item {
+    font-size: 0.9rem;
+  }
+
+  .checkout-total {
+    font-size: 1rem;
+  }
+
+  .checkout-button {
+    padding: 12px;
+    font-size: 1rem;
+  }
+
+  /* Test card info */
+  .card-info {
+    font-size: 0.8rem;
+    padding: 12px;
+  }
+
+  .card-item {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 2px;
+  }
+
+  /* === ORDERS === */
+  .order-card {
+    padding: 15px;
+  }
+
+  .order-header {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 8px;
+  }
+
+  .order-date {
+    margin-left: 0;
+  }
+
+  .order-item {
+    font-size: 0.9rem;
+  }
+
+  .order-total {
+    font-size: 1rem;
+  }
+
+  /* === FORMS (Login/Register) === */
+  .form-container {
+    padding: 20px;
+    margin: 20px;
+  }
+
+  .form-title {
+    font-size: 1.5rem;
+  }
+
+  .form-input {
+    font-size: 16px; /* Previne zoom-ul pe iOS */
+    padding: 10px;
+  }
+
+  .form-button {
+    padding: 12px;
+    font-size: 1rem;
+  }
+
+  /* === ORDER SUCCESS === */
+  .success-container {
+    padding: 20px;
+  }
+
+  .success-icon {
+    font-size: 3rem;
+  }
+
+  .success-title {
+    font-size: 1.5rem;
+  }
+
+  .success-summary {
+    padding: 15px;
+    font-size: 0.9rem;
+  }
+
+  .success-buttons {
+    flex-direction: column;
+    gap: 10px;
+  }
+
+  .success-buttons a {
+    width: 100%;
+    text-align: center;
+  }
+
+  /* === GENERAL === */
+  .btn,
+  button {
+    padding: 10px 20px;
+    font-size: 0.9rem;
+  }
+
+  .error-message {
+    font-size: 0.9rem;
+    padding: 10px;
+  }
+
+  .loading-message {
+    font-size: 1rem;
+  }  
+
+  .products-title {
+    display: none;
+  }
+
+  .filter-container {
+    display: none;
+  }
+}
+
+/* Mobile mic (până la 480px) */
+@media (max-width: 480px) {
+  /* === NAVBAR === */
+  .navbar-links {
+    flex-direction: column;
+    align-items: center;
+    gap: 6px;
+  }
+
+  .navbar-links a,
+  .navbar-links button {
+    width: 100%;
+    text-align: center;
+    font-size: 0.85rem;
+  }
+
+  .navbar-logo {
+    font-size: 1.1rem;
+  }
+
+  .navbar-user-name {
+    font-size: 0.85rem;
+  }
+
+  /* === HOME === */
+  .home-title {
+    font-size: 1.5rem;
+  }
+
+  .home-subtitle {
+    font-size: 0.9rem;
+  }
+
+  /* === PRODUCTS === */
+  .product-image {
+    height: 150px;
+  }
+
+  .product-name {
+    font-size: 0.95rem;
+  }
+
+  .product-price {
+    font-size: 1rem;
+  }
+
+  .filter-container {
+    gap: 5px;
+  }
+
+  .filter-button {
+    padding: 4px 10px;
+    font-size: 0.75rem;
+  }
+
+  /* === CART === */
+  .cart-item {
+    padding: 12px;
+  }
+
+  .cart-item-info h4 {
+    font-size: 0.95rem;
+  }
+
+  .cart-item-price {
+    font-size: 0.9rem;
+  }
+
+  .cart-item-controls button {
+    padding: 4px 10px;
+    font-size: 0.85rem;
+  }
+
+  /* === CHECKOUT === */
+  .checkout-container {
+    padding: 10px;
+  }
+
+  .checkout-title {
+    font-size: 1.3rem;
+  }
+
+  .card-info-content {
+    font-size: 0.75rem;
+  }
+
+  /* === ORDERS === */
+  .order-card {
+    padding: 12px;
+  }
+
+  .order-header strong {
+    font-size: 0.9rem;
+  }
+
+  .order-status {
+    font-size: 0.75rem;
+    padding: 3px 8px;
+  }
+
+  /* === FORMS === */
+  .form-container {
+    padding: 15px;
+    margin: 10px;
+  }
+
+  .form-title {
+    font-size: 1.3rem;
+  }
+
+  .form-input {
+    font-size: 15px;
+    padding: 8px;
+  }
+
+  /* === ORDER SUCCESS === */
+  .success-summary {
+    padding: 12px;
+    font-size: 0.85rem;
+  }
+
+  .products-title {
+    display: none;
+  }
+
+  .filter-container {
+    display: none !important;
+  }
+}
+
+/* Tablete mari / ecrane mici (1025px - 1200px) */
+@media (min-width: 1025px) and (max-width: 1200px) {
+  .product-grid {
+    grid-template-columns: repeat(3, 1fr);
+  }
+}

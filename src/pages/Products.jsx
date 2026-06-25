@@ -1,7 +1,6 @@
 import React, { useState, useEffect } from 'react';
 import { productsAPI } from '../api/auth';
 import { useCart } from '../contexts/CartContext';
-import { useAuth } from '../contexts/AuthContext';
 
 const Products = () => {
   const [products, setProducts] = useState([]);
@@ -10,7 +9,6 @@ const Products = () => {
   const [error, setError] = useState(null);
   const [selectedCategory, setSelectedCategory] = useState('All');
   const { addToCart } = useCart();
-  const { user } = useAuth();
 
   // Categories for filtering - trebuie să fie identice cu cele din baza de date
   const categories = ['All', 'electronics', 'clothing', 'home', 'books'];
@@ -73,10 +71,10 @@ const Products = () => {
 
   return (
     <div style={styles.container}>
-      <h1 style={styles.title}>Our Products</h1>
+      <h1 className="products-title" style={styles.title}>Our Products</h1>
       
       {/* Category Filters */}
-      <div style={styles.filterContainer}>
+      <div className="filter-container" style={styles.filterContainer}>
         {categories.map((category) => (
           <button
             key={category}

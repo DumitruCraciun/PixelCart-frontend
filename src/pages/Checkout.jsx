@@ -6,7 +6,7 @@ import { useAuth } from '../contexts/AuthContext';
 import apiClient from '../api/client';
 
 const Checkout = () => {
-  const { cart, loading, clearCart } = useCart();
+  const { cart, loading } = useCart();
   const { user } = useAuth();
   const navigate = useNavigate();
   const [processing, setProcessing] = useState(false);
@@ -63,6 +63,28 @@ const Checkout = () => {
       <h1 style={styles.title}>Checkout</h1>
       
       {error && <div style={styles.error}>{error}</div>}
+
+      <p style={styles.cardNote}>
+        ℹ️ Use the test cards above. No real charges will be made.
+      </p>
+
+      <div style={styles.cardInfo}>
+        <h4 style={styles.cardInfoTitle}>💳 Test Cards</h4>
+        <div style={styles.cardInfoContent}>
+          <div style={styles.cardItem}>
+            <span><strong>✅ Success:</strong> 4242 4242 4242 4242</span>
+            <span style={styles.cardDetail}>Exp: 12/34 • CVC: 123</span>
+          </div>
+          <div style={styles.cardItem}>
+            <span><strong>❌ Decline:</strong> 4000 0000 0000 0002</span>
+            <span style={styles.cardDetail}>Exp: 12/34 • CVC: 123</span>
+          </div>
+          <div style={styles.cardItem}>
+            <span><strong>🔐 3D Secure:</strong> 4000 0000 0000 3220</span>
+            <span style={styles.cardDetail}>Exp: 12/34 • CVC: 123</span>
+          </div>
+        </div>
+      </div>
 
       <div style={styles.summary}>
         <h2 style={styles.summaryTitle}>Order Summary</h2>
@@ -149,6 +171,40 @@ const styles = {
     padding: '50px',
     fontSize: '1.2rem',
     color: '#7f8c8d',
+  },
+  cardInfo: {
+  backgroundColor: '#f8f9fa',
+  padding: '15px',
+  borderRadius: '8px',
+  marginBottom: '20px',
+  border: '1px solid #e9ecef',
+},
+  cardInfoTitle: {
+    fontSize: '0.9rem',
+    color: '#495057',
+    marginBottom: '10px',
+  },
+  cardInfoContent: {
+    display: 'flex',
+    flexDirection: 'column',
+    gap: '6px',
+  },
+  cardItem: {
+    display: 'flex',
+    justifyContent: 'space-between',
+    fontSize: '0.85rem',
+    color: '#212529',
+    padding: '4px 0',
+  },
+  cardDetail: {
+    color: '#6c757d',
+    fontSize: '0.8rem',
+  },
+  cardNote: {
+    fontSize: '1rem',
+    color: '#6c757d',
+    marginTop: '5px',
+    fontStyle: 'italic',
   },
 };
 

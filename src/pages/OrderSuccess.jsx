@@ -1,5 +1,5 @@
 // src/pages/OrderSuccess.jsx
-import React, { useEffect, useState } from 'react';
+import React, { useEffect, useState, useCallback } from 'react';
 import { Link, useSearchParams } from 'react-router-dom';
 import { useCart } from '../contexts/CartContext';
 import apiClient from '../api/client';
@@ -12,21 +12,12 @@ const OrderSuccess = () => {
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState('');
 
-  useEffect(() => {
-    if (sessionId) {
-      verifyOrder();
-    } else {
-      setError('No session ID found');
-      setLoading(false);
-    }
-  }, [sessionId]);
-
-  const verifyOrder = async () => {
+  const verifyOrder = useCallback(async () => {
     try {
       const response = await apiClient.get(`/payment/verify-order?session_id=${sessionId}`);
       if (response.data.success) {
         setOrder(response.data.order);
-        clearCart(); // Golește coșul după comandă
+        clearCart();
       } else {
         setError('Order not found');
       }
@@ -36,7 +27,16 @@ const OrderSuccess = () => {
     } finally {
       setLoading(false);
     }
-  };
+  }, [sessionId, clearCart]);
+
+  useEffect(() => {
+    if (sessionId) {
+      verifyOrder();
+    } else {
+      setError('No session ID found');
+      setLoading(false);
+    }
+  }, [sessionId, verifyOrder]);
 
   if (loading) {
     return <div style={styles.container}>Verifying your order...</div>;

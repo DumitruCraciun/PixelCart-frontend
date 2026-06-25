@@ -1,6 +1,6 @@
 // src/contexts/CartContext.jsx
 
-import React, { createContext, useState, useContext, useEffect } from 'react';
+import React, { createContext, useState, useContext, useEffect, useCallback } from 'react';
 import { cartAPI } from '../api/auth';
 import { useAuth } from './AuthContext';
 
@@ -11,15 +11,7 @@ export const CartProvider = ({ children }) => {
   const [loading, setLoading] = useState(false);
   const { user } = useAuth();
 
-  useEffect(() => {
-    if (user) {
-      fetchCart();
-    } else {
-      setCart({ items: [], total: 0 });
-    }
-  }, [user]);
-
-  const fetchCart = async () => {
+  const fetchCart = useCallback(async () => {
     if (!user) return;
     setLoading(true);
     try {
@@ -30,7 +22,15 @@ export const CartProvider = ({ children }) => {
     } finally {
       setLoading(false);
     }
-  };
+  }, [user]);
+  
+  useEffect(() => {
+    if (user) {
+      fetchCart();
+    } else {
+      setCart({ items: [], total: 0 });
+    }
+  }, [user, fetchCart]);
 
   const addToCart = async (productId, quantity = 1) => {
     if (!user) {
