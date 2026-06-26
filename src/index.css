@@ -433,22 +433,33 @@ code {
 
 /* Mobile mic (până la 480px) */
 @media (max-width: 480px) {
+  /* === BODY === */
+  body {
+    padding-top: 50px; /* Spațiu pentru navbar-ul fix */
+    padding-bottom: 50px;
+  }
+
   /* === NAVBAR === */
+  .navbar {
+    padding: 0.3rem 0;
+  }
+
   .navbar-links {
     flex-direction: column;
     align-items: center;
-    gap: 6px;
+    gap: 4px;
   }
 
   .navbar-links a,
   .navbar-links button {
     width: 100%;
     text-align: center;
-    font-size: 0.85rem;
+    font-size: 0.7rem;
+    padding: 4px 8px;
   }
 
   .navbar-logo {
-    font-size: 1.1rem;
+    font-size: 0.9rem;
   }
 
   .navbar-user-name {
@@ -465,6 +476,14 @@ code {
   }
 
   /* === PRODUCTS === */
+  .products-title {
+    display: none;
+  }
+
+  .filter-container {
+    display: none !important;
+  }
+
   .product-image {
     height: 150px;
   }
@@ -475,10 +494,6 @@ code {
 
   .product-price {
     font-size: 1rem;
-  }
-
-  .filter-container {
-    gap: 5px;
   }
 
   .filter-button {
@@ -550,14 +565,6 @@ code {
   .success-summary {
     padding: 12px;
     font-size: 0.85rem;
-  }
-
-  .products-title {
-    display: none;
-  }
-
-  .filter-container {
-    display: none !important;
   }
 }
 

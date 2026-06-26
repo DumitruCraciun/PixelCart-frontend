@@ -22,7 +22,7 @@ const Navbar = () => {
   const isActive = (path) => location.pathname === path;
 
   return (
-    <nav style={styles.nav}>
+    <nav className="navbar" style={styles.nav}>
       <div style={styles.container}>
         <Link to="/" style={styles.logo}>🛒 PixelCart v2.0</Link>
         <div style={styles.links}>
