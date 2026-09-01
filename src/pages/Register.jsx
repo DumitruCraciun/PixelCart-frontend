@@ -13,6 +13,8 @@ const Register = () => {
   const [loading, setLoading] = useState(false);
   const { register } = useAuth();
   const navigate = useNavigate();
+  const [showPassword, setShowPassword] = useState(false);
+  const [showConfirmPassword, setShowConfirmPassword] = useState(false);
 
   const handleChange = (e) => {
     setFormData({
@@ -77,30 +79,117 @@ const Register = () => {
               placeholder="email@example.com"
             />
           </div>
+         
           <div style={styles.formGroup}>
             <label style={styles.label}>Password</label>
-            <input
-              type="password"
-              name="password"
-              value={formData.password}
-              onChange={handleChange}
-              style={styles.input}
-              required
-              placeholder="Minimum 6 characters"
-            />
+
+            <div style={styles.passwordWrapper}>
+              <input
+                type={showPassword ? 'text' : 'password'}
+                name="password"
+                value={formData.password}
+                onChange={handleChange}
+                style={styles.passwordInput}
+                required
+                placeholder="Minimum 6 characters"
+              />
+
+              <button
+                type="button"
+                onClick={() => setShowPassword(!showPassword)}
+                style={styles.toggleButton}
+                aria-label={showPassword ? 'Hide password' : 'Show password'}
+              >
+                {showPassword ? (
+                  // SVG eye-off
+                  <svg
+                    width="20"
+                    height="20"
+                    viewBox="0 0 24 24"
+                    fill="none"
+                    stroke="currentColor"
+                    strokeWidth="2"
+                  >
+                    <path d="M3 3l18 18" />
+                    <path d="M10.6 10.6a2 2 0 0 0 2.8 2.8" />
+                    <path d="M9.9 4.2A10.7 10.7 0 0 1 12 4c5 0 9 4 10 8a10.7 10.7 0 0 1-3.1 5.1" />
+                    <path d="M6.6 6.6C4.8 7.8 3.5 9.6 2 12c1.5 2.4 4.5 6 10 6 1.4 0 2.7-.3 3.9-.8" />
+                  </svg>
+                ) : (
+                  // SVG eye
+                  <svg
+                    width="20"
+                    height="20"
+                    viewBox="0 0 24 24"
+                    fill="none"
+                    stroke="currentColor"
+                    strokeWidth="2"
+                  >
+                    <path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7S2 12 2 12z" />
+                    <circle cx="12" cy="12" r="3" />
+                  </svg>
+                )}
+              </button>
+            </div>
           </div>
+
           <div style={styles.formGroup}>
             <label style={styles.label}>Confirm Password</label>
-            <input
-              type="password"
-              name="confirmPassword"
-              value={formData.confirmPassword}
-              onChange={handleChange}
-              style={styles.input}
-              required
-              placeholder="Confirm your password"
-            />
+
+            <div style={styles.passwordWrapper}>
+              <input
+                type={showConfirmPassword ? 'text' : 'password'}
+                name="confirmPassword"
+                value={formData.confirmPassword}
+                onChange={handleChange}
+                style={styles.passwordInput}
+                required
+                placeholder="Confirm your password"
+              />
+
+              <button
+                type="button"
+                onClick={() => setShowConfirmPassword(!showConfirmPassword)}
+                style={styles.toggleButton}
+                aria-label={
+                  showConfirmPassword
+                    ? 'Hide confirm password'
+                    : 'Show confirm password'
+                }
+              >
+                {showConfirmPassword ? (
+                  // același SVG eye-off
+                  <svg
+                    width="20"
+                    height="20"
+                    viewBox="0 0 24 24"
+                    fill="none"
+                    stroke="currentColor"
+                    strokeWidth="2"
+                  >
+                    <path d="M3 3l18 18" />
+                    <path d="M10.6 10.6a2 2 0 0 0 2.8 2.8" />
+                    <path d="M9.9 4.2A10.7 10.7 0 0 1 12 4c5 0 9 4 10 8a10.7 10.7 0 0 1-3.1 5.1" />
+                    <path d="M6.6 6.6C4.8 7.8 3.5 9.6 2 12c1.5 2.4 4.5 6 10 6 1.4 0 2.7-.3 3.9-.8" />
+                  </svg>
+                ) : (
+                  // același SVG eye
+                  <svg
+                    width="20"
+                    height="20"
+                    viewBox="0 0 24 24"
+                    fill="none"
+                    stroke="currentColor"
+                    strokeWidth="2"
+                  >
+                    <path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7S2 12 2 12z" />
+                    <circle cx="12" cy="12" r="3" />
+                  </svg>
+                )}
+              </button>
+            </div>
           </div>
+
           <button 
             type="submit" 
             style={styles.button}
@@ -157,6 +246,37 @@ const styles = {
     borderRadius: '4px',
     fontSize: '16px',
   },
+  passwordWrapper: {
+  position: 'relative',
+  width: '100%',
+},
+
+passwordInput: {
+  width: '100%',
+  height: '42px',
+  boxSizing: 'border-box',
+  padding: '10px 45px 10px 10px',
+  border: '1px solid #ddd',
+  borderRadius: '4px',
+  fontSize: '16px',
+  outline: 'none',
+},
+
+toggleButton: {
+  position: 'absolute',
+  right: '8px',
+  top: '50%',
+  transform: 'translateY(-50%)',
+  width: '32px',
+  height: '32px',
+  display: 'flex',
+  alignItems: 'center',
+  justifyContent: 'center',
+  border: 'none',
+  background: 'transparent',
+  cursor: 'pointer',
+  padding: '0',
+},
   button: {
     padding: '12px',
     backgroundColor: '#2ecc71',

@@ -34,7 +34,6 @@ const Home = () => {
       <p style={styles.subtitle}>
         Your online store for electronics, fashion, books & home goods
       </p>
-      
       <div style={styles.features}>
         <div style={styles.featureCard}>
           <h3>📦 Premium Products</h3>
@@ -58,6 +57,7 @@ const Home = () => {
 
       <div style={styles.demoInfo}>
         <p>🔔 This is a demonstration for portfolio purposes only, created by Dumitru Craciun</p>
+         🔑 Demo login: <strong>demo@demo.com</strong> / <strong>demo1234</strong>
       </div>
 
       {showRedirect && (
